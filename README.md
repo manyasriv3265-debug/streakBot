@@ -1,58 +1,62 @@
- StreakBot – Productivity & Habit Tracker
+# StreakBot v2 — Turning Big Goals Into Daily Success
 
-A Flutter-based productivity application designed to help users build consistency through daily streak tracking, task management, and habit formation.
+A Flutter (Dart) productivity and habit-building app designed to bridge the **Goal-Action Gap**: converting ambitious goals (Coding, Language Fluency, Fitness, Communication) into achievable, time-boxed daily micro-tasks with adaptive weekly progression and a smart consistency engine.
 
-1. Live Features
-2. Daily streak tracking system
-3. Add, complete, and manage tasks
-4. Smart habit-building workflow
-5. Visual progress tracking
-6. Local data persistence (no data loss)
-7. Clean and minimal UI
-8. App Preview
-<p align="center"> <img src="screenshots/home.png" width="250"/> <img src="screenshots/tasks.png" width="250"/> <img src="screenshots/streak.png" width="250"/> </p>
+## Key Features
+- **3-Step Goal Setup Wizard:** Choose your goal category, preferred track (e.g., Python / Java), skill level (Beginner / Intermediate), daily time budget (30 / 45 / 60 / 90 min), and reminder time — with a live preview of your Day 1 routine.
+- **Smart Daily Routine Generator (`RoutineGenerator`):** Breaks goals into exact time-boxed tasks that sum to your daily schedule (e.g., 1-hour Coding Day 1: 15 min syntax, 20 min core concept, 15 min problems, 10 min write/test/GitHub).
+- **Adaptive Weekly Growth & Mini-Projects:** Automatically scales difficulty week by week and unlocks hands-on mini-projects (*Calculator App*, *Student Management System*, *Basic Automation Script*).
+- **Calendar-Day Streak Engine (`StreakService`):** Uses normalized midnight dates (avoiding 24-hour bugs), tracks **Best Streak**, rewards **Streak Freezes** every 7 days, and protects streaks if 1 day is missed.
+- **Smart Consistency & Notification Center (`NotificationService`):** Context-aware *Morning Routine Brief*, *Streak-at-Risk Guard*, *Milestone Celebrations*, *Adaptive Level-Up Alerts*, plus live demo triggers.
+- **Visual Analytics:** Custom `ProgressRing` (`CustomPainter`), **70-day GitHub-style Activity Heatmap**, KPI cards, and per-category progress bars.
+- **Modern UX:** Mint Light & Emerald Dark theme toggle, tap-to-edit tasks, priority badges, status/category filters, and swipe-to-delete with **Undo**.
 
- Tech Stack:-
-Flutter (Dart)
-Material Design UI
-Local Storage (SharedPreferences)
-State Management (setState)
-
- Project Structure:-
+## Project Structure
+```text
 lib/
- └── main.dart        # Core application logic
-screenshots/          # App images
-android/              # Android configuration
-web/                  # Web support
-pubspec.yaml          # Dependencies
-``` id="structure2"
+├── main.dart                     # Entry point & app bootstrap
+├── models/
+│   ├── goal_profile.dart         # GoalCategory, SkillLevel, GoalProfile
+│   ├── task_item.dart            # TaskItem, TaskPriority, TaskType
+│   └── smart_notification.dart   # SmartNotification & NotificationKind
+├── services/
+│   ├── routine_generator.dart    # Time-boxed routine & weekly roadmap engine
+│   ├── streak_service.dart       # Calendar-day streak & freeze logic
+│   ├── storage_service.dart      # SharedPreferences repository layer
+│   └── notification_service.dart # Smart alert & nudge generator
+├── theme/
+│   └── app_theme.dart            # Mint Light & Emerald Dark Material 3 themes
+├── widgets/
+│   ├── activity_heatmap.dart     # 70-day consistency heatmap
+│   ├── progress_ring.dart        # CustomPainter segmented ring
+│   ├── task_card.dart            # Task card with badges & swipe-to-delete
+│   └── add_edit_task_sheet.dart  # Modal bottom sheet for add/edit
+└── screens/
+    ├── onboarding_screen.dart    # 3-step Goal Setup wizard
+    ├── home_shell.dart           # Navigation shell & state coordinator
+    ├── today_screen.dart         # Daily action dashboard
+    ├── roadmap_screen.dart       # Weekly growth & mini-projects
+    ├── analytics_screen.dart     # Streaks, heatmap & category stats
+    └── notifications_screen.dart # Smart alerts hub & live demo triggers
+```
 
----
+## Tech Stack
+- **Framework:** Flutter (Dart `^3.11.0`, Material 3)
+- **Persistence:** `shared_preferences` (offline-first local repository)
+- **Custom Graphics:** `CustomPainter` (segmented progress ring) & custom heatmap grid
+- **Architecture:** Separation of concerns (`models` / `services` / `screens` / `widgets` / `theme`)
 
- Key Learnings:
-
-- Flutter UI development
-- State management using setState
-- Building streak-based logic
-- Persistent storage handling
-- Structuring a production-ready app
-
----
-
- How to Run This Project:
-
-```bash id="run"
-git clone https://github.com/your-username/streakbot.git
-cd streakbot
+## How to Run
+```bash
+flutter clean
 flutter pub get
-flutter run
+flutter run -d chrome
+```
 
-🔮 Future Improvements:-
-🔐 Firebase authentication
-☁️ Cloud sync across devices
-🔔 Daily reminder notifications
-📊 Advanced analytics dashboard
-🏆 Achievement & badge system
+## Future Roadmap (v3)
+- Firebase Auth & Firestore cloud sync across devices
+- Native background push notifications via `flutter_local_notifications` & FCM
+- AI-powered dynamic task adaptation based on completion velocity
 
-👨‍💻 Developer:-
-Manya Srivastava
+## Developer
+**Manya Srivastava**
